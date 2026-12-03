@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="260" viewBox="0 0 1200 260" role="img" aria-labelledby="t d">
+  <title id="t">AstroLog</title>
+  <desc id="d">Everything done to Rhebe's home, in plain words. The picture: thin threads leave one point and find each other: 7 reach out, and each one meets its neighbour on the way. With reduced motion, the finished picture shows at once.</desc>
+  <style>
+    /* Motion only for readers who have not asked for less. Outside this block everything is in its finished state. */
+    @media (prefers-reduced-motion: no-preference) {
+      .draw { stroke-dasharray: 100; animation: draw 2.6s cubic-bezier(.4,0,.2,1) both; }
+      .arrive { animation: arrive .5s ease-out both; }
+      .breathe { transform-box: fill-box; transform-origin: center; animation: breathe 8s steps(48) 3s infinite; }
+      .halo { transform-box: fill-box; transform-origin: center; animation: halo 5s steps(60) 3.6s infinite; }
+    }
+    @keyframes draw { from { stroke-dashoffset: 100 } to { stroke-dashoffset: 0 } }
+    @keyframes arrive { from { opacity: 0 } to { opacity: 1 } }
+    @keyframes breathe { 0%, 100% { transform: scale(1) } 50% { transform: scale(1.07) } }
+    @keyframes halo { 0% { opacity: .55; transform: scale(1) } 70%, 100% { opacity: 0; transform: scale(2.1) } }
+    .halo { opacity: 0 }
+  </style>
+  <defs>
+    <linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a0f1e"/><stop offset="1" stop-color="#0a0f1b"/></linearGradient>
+    <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="668" y1="0" x2="1160" y2="0"><stop offset="0.00" stop-color="#c5cad3"/><stop offset="0.50" stop-color="#f4b96e"/><stop offset="1.00" stop-color="#f1d3aa"/></linearGradient>
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="620" y1="0" x2="1200" y2="0"><stop offset="0" stop-color="#f4b96e" stop-opacity="0"/><stop offset=".35" stop-color="#f4b96e"/><stop offset="1" stop-color="#f1d3aa"/></linearGradient>
+    <clipPath id="card"><rect width="1200" height="260" rx="18"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <!-- an opaque ground: the same picture on GitHub's light and dark themes -->
+    <rect width="1200" height="260" fill="url(#ground)"/>
+    <path class="draw" pathLength="100" d="M1106.0 124.7C995.0 90.3 897.8 64.2 787.3 49.2" fill="none" stroke="url(#line)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:0.20s"/>
+    <path class="draw" pathLength="100" d="M1106.0 124.7C994.8 111.6 762.3 83.4 688.5 75.7" fill="none" stroke="url(#line)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:0.45s"/>
+    <path class="draw" pathLength="100" d="M1106.0 124.7C956.0 124.9 805.7 99.5 707.7 102.2" fill="none" stroke="url(#line)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:0.70s"/>
+    <path class="draw" pathLength="100" d="M1106.0 124.7C972.6 119.9 816.9 117.8 707.3 120.6" fill="none" stroke="url(#line)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:0.95s"/>
+    <path class="draw" pathLength="100" d="M1106.0 124.7C997.1 129.0 851.1 168.7 757.6 151.7" fill="none" stroke="url(#line)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:1.20s"/>
+    <path class="draw" pathLength="100" d="M1106.0 124.7C1015.4 141.6 886.9 186.7 795.9 168.8" fill="none" stroke="url(#line)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:1.45s"/>
+    <path class="draw" pathLength="100" d="M1106.0 124.7C967.7 171.9 816.3 197.5 693.9 202.4" fill="none" stroke="url(#line)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:1.70s"/>
+    <path class="draw" pathLength="100" d="M918.0 72.9Q850.6 82.5 831.3 92.0" fill="none" stroke="#735b42" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:1.80s"/>
+    <path class="draw" pathLength="100" d="M787.3 49.2Q707.9 62.4 688.5 75.7" fill="none" stroke="#735b42" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:2.40s"/>
+    <path class="draw" pathLength="100" d="M831.3 92.0Q826.3 101.5 869.4 110.9" fill="none" stroke="#735b42" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:2.05s"/>
+    <path class="draw" pathLength="100" d="M688.5 75.7Q668.1 89.0 707.7 102.2" fill="none" stroke="#735b42" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:2.65s"/>
+    <path class="draw" pathLength="100" d="M869.4 110.9Q842.1 115.2 862.9 119.5" fill="none" stroke="#735b42" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:2.30s"/>
+    <path class="draw" pathLength="100" d="M707.7 102.2Q677.5 111.4 707.3 120.6" fill="none" stroke="#735b42" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:2.90s"/>
+    <path class="draw" pathLength="100" d="M862.9 119.5Q867.8 133.2 920.7 146.9" fill="none" stroke="#735b42" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:2.55s"/>
+    <path class="draw" pathLength="100" d="M707.3 120.6Q702.4 136.1 757.6 151.7" fill="none" stroke="#735b42" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:3.15s"/>
+    <path class="draw" pathLength="100" d="M920.7 146.9Q888.3 157.5 904.0 168.1" fill="none" stroke="#735b42" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:2.80s"/>
+    <path class="draw" pathLength="100" d="M757.6 151.7Q746.7 160.3 795.9 168.8" fill="none" stroke="#735b42" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:3.40s"/>
+    <path class="draw" pathLength="100" d="M904.0 168.1Q863.8 175.7 871.7 183.3" fill="none" stroke="#735b42" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:3.05s"/>
+    <path class="draw" pathLength="100" d="M795.9 168.8Q714.9 185.6 693.9 202.4" fill="none" stroke="#735b42" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" style="animation-delay:3.65s"/>
+    <circle class="arrive" style="animation-delay:1.40s" cx="787.3" cy="49.2" r="4.5" fill="#f4b96e"/>
+    <circle class="arrive" style="animation-delay:1.65s" cx="688.5" cy="75.7" r="4.5" fill="#f4b96e"/>
+    <circle class="arrive" style="animation-delay:1.90s" cx="707.7" cy="102.2" r="4.5" fill="#f4b96e"/>
+    <circle class="arrive" style="animation-delay:2.15s" cx="707.3" cy="120.6" r="4.5" fill="#f4b96e"/>
+    <circle class="arrive" style="animation-delay:2.40s" cx="757.6" cy="151.7" r="4.5" fill="#f4b96e"/>
+    <circle class="arrive" style="animation-delay:2.65s" cx="795.9" cy="168.8" r="4.5" fill="#f4b96e"/>
+    <circle class="arrive" style="animation-delay:2.90s" cx="693.9" cy="202.4" r="4.5" fill="#f4b96e"/>
+    <circle class="arrive" style="animation-delay:2.20s" cx="918.0" cy="72.9" r="2.5" fill="#735b42"/>
+    <circle class="arrive" style="animation-delay:2.45s" cx="831.3" cy="92.0" r="2.5" fill="#735b42"/>
+    <circle class="arrive" style="animation-delay:2.70s" cx="869.4" cy="110.9" r="2.5" fill="#735b42"/>
+    <circle class="arrive" style="animation-delay:2.95s" cx="862.9" cy="119.5" r="2.5" fill="#735b42"/>
+    <circle class="arrive" style="animation-delay:3.20s" cx="920.7" cy="146.9" r="2.5" fill="#735b42"/>
+    <circle class="arrive" style="animation-delay:3.45s" cx="904.0" cy="168.1" r="2.5" fill="#735b42"/>
+    <circle class="arrive" style="animation-delay:3.70s" cx="871.7" cy="183.3" r="2.5" fill="#735b42"/>
+    <circle class="halo" cx="1106.0" cy="124.7" r="18" fill="none" stroke="#f1d3aa" stroke-width="2"/>
+    <circle class="breathe" cx="1106.0" cy="124.7" r="14" fill="#f4b96e"/>
+    <circle cx="1106.0" cy="124.7" r="5.5" fill="#efe9dc"/>
+    <rect x="0.0" y="248" width="300.5" height="12" fill="#0b1024"/><rect x="300.0" y="248" width="300.5" height="12" fill="#c5cad3"/><rect x="600.0" y="248" width="300.5" height="12" fill="#f4b96e"/><rect x="900.0" y="248" width="300.5" height="12" fill="#efe9dc"/>
+    <g font-family="Helvetica Neue, Helvetica, Arial, sans-serif"><text x="56" y="72.0" fill="#f4b96e" font-size="15" font-weight="700" letter-spacing=".6">RhebekahStar</text><text x="56" y="137.6" fill="#efe9dc" font-size="60" font-weight="700" letter-spacing="-.5">AstroLog</text><text x="56" y="181.4" fill="#cfcac1" font-size="23">Everything done to Rhebe's home, in plain words.</text></g>
+  </g>
+</svg>
