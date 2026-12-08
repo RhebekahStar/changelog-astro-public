@@ -1,0 +1,153 @@
+/* The look of Rhebe's AstroLog for the arrival kit: the two schemes of the site's first offer, each a
+   place of its own and not a dark and a light mode. Night is the road under the southern sky; Daybreak
+   is the same road at first light. Every value is mixed (in oklab, as the site's globals.css mixes
+   them) from the six tone values of rhebekahstar.github.io, src/data/site.ts `tone`: primary #1f2a55
+   (ink-blue), deep #04050b (the night sky's darkest), mid #3b4a7a (the sky near the horizon), tint
+   #f4eee3 (paper at first light, starlight on the night), on-dark #f4b96e (lamp amber) and
+   on-dark-soft #f9dcae. No purple. Load after arrival.css, before the site's own CSS.
+
+   Measured: body text 15.5:1 (Night) and 16.7:1 (Daybreak) on its ground; second-level text 8.2:1 and
+   10.3:1; the main action 11.6:1 and 12.0:1. Night text is never pure white, and Daybreak text is never
+   a tinted pastel. Modes are set on attribute selectors, so a card in the welcome guide can preview a
+   scheme by carrying data-theme itself.
+
+   The focus light (--focus) is small and only ever light: the focus ring and the "You are here" mark.
+   In Night it is the blue of Sirius from the site's spectrum; in Daybreak, the sky near the horizon. */
+
+:root,
+[data-theme="night"] {
+  --background: #04050b; /* the night sky's darkest */
+  --foreground: #e6e0d7; /* starlight, a touch dimmed: 15.5:1 */
+  --heading: #e6e0d7;
+  --muted: #a7a4a0; /* three quarters starlight: 8.2:1 */
+  --surface: #0c101e; /* ink with a little of the horizon */
+  --surface-muted: #121728;
+  --border: #232c4a; /* the horizon, as a hairline */
+  --accent: #f4b96e; /* lamp amber, the one warm colour: 11.6:1 */
+  --accent-strong: #f9dcae;
+  --on-accent: #04050b;
+  --primary: #1f2a55;
+  --mid: #3b4a7a;
+  --focus: #5cc8ff; /* Sirius: light only */
+  --scrim: rgba(4, 5, 11, 0.72);
+  --arr-backdrop: rgba(2, 3, 6, 0.74);
+  color-scheme: dark;
+}
+
+[data-theme="daybreak"] {
+  --background: #f4eee3; /* paper at first light */
+  --foreground: #0a0e1a; /* a dark neutral: 16.7:1 */
+  --heading: #0a0e1a;
+  --muted: #343741; /* 10.3:1 */
+  --surface: #e4e0db; /* paper with a little of the horizon */
+  --surface-muted: #d8d6d5;
+  --border: #c4c5ca;
+  --accent: #1f2a55; /* ink-blue, with paper-coloured words: 12.0:1 */
+  --accent-strong: #131a35;
+  --on-accent: #f4eee3;
+  --primary: #1f2a55;
+  --mid: #3b4a7a;
+  --focus: #3b4a7a; /* the sky near the horizon: 7.4:1 */
+  --scrim: rgba(244, 238, 227, 0.8);
+  --arr-backdrop: rgba(10, 14, 26, 0.4);
+  color-scheme: light;
+}
+
+/* Shared by both schemes. Two faces, as on the site: Sorts Mill Goudy is the voice (headings), Ysabeau
+   Office the facts (everything else). These pages carry no font file, so a reader who has neither face
+   sees the same fallbacks the site names: an old-style serif (Goudy Old Style, Iowan Old Style,
+   Georgia) and a humanist sans (Optima, Candara, Segoe UI). There is no monospace: --font-mono is the
+   facts face, with tabular lining figures. */
+:root,
+[data-theme] {
+  --font-heading: "Sorts Mill Goudy", "Goudy Old Style", "Iowan Old Style", Georgia, serif;
+  --font-body: "Ysabeau Office", Optima, Candara, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Ysabeau Office", Optima, Candara, "Segoe UI", system-ui, sans-serif;
+  --heading-settings: normal;
+  --body-leading: 1.6;
+  --perf: var(--border);
+  /* The strip on a scheme's card in the welcome guide: the ground of that scheme, with one line of lamp light. */
+  --ink: linear-gradient(90deg, var(--accent) 0 28%, transparent 28%) 0 100% / 100% 2px no-repeat, var(--surface-muted);
+}
+h1,
+h2,
+h3 {
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+code,
+kbd,
+pre {
+  font-weight: 500;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* ── shape: corners are 2px or none. No shadows, no blur behind anything. ──────────────────── */
+:root {
+  --arr-radius: 2px;
+  --arr-lift: none;
+}
+.arr-card-ink {
+  background-size: auto;
+}
+/* A window opens over a plain dark scrim. The page behind it is not blurred. */
+.arr-dialog::backdrop {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+/* ── a hairline where the kit draws a rule ────────────────────────────────────────────────── */
+.arr-rule {
+  height: 1px;
+  background: var(--border);
+}
+.arr-people:not(.arr-people-compact),
+.arr-latest {
+  border: 1px solid var(--border);
+  border-radius: var(--arr-radius);
+  background: var(--surface);
+  overflow: hidden;
+}
+.arr-people:not(.arr-people-compact) > li + li,
+.arr-latest > li + li {
+  border-top: 1px solid var(--border);
+}
+.arr-latest a:hover {
+  background: var(--surface-muted);
+}
+
+/* ── the current page in the menu: lit from below, as on the site's bar ───────────────────── */
+:root:not([data-contrast="more"]) .arr-nav-a[aria-current="page"],
+:root:not([data-contrast="more"]) .arr-nav-a.is-current {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+/* "You are here" on the map is the focus light. */
+.arr-map-card.is-here {
+  box-shadow: inset 0 0 0 2px var(--focus);
+}
+
+/* ── focus is one small light, on everything the kit draws ───────────────────────────────────── */
+:is(.arr-chip, .arr-swatch, .arr-x, .arr-btn, .arr-link, .arr-nav-a, .arr-nav-row, .arr-foot-a, .arr-menu-news, .arr-map-card, .arr-input, .arr-strip-btn):focus-visible,
+.arr-opt:has(:focus-visible),
+.arr-switch > :focus-visible + .arr-switch-track {
+  outline-color: var(--focus);
+}
+
+/* ── sentence case everywhere: the kit's small labels lose their tracked capitals ─────────── */
+.arr-field > legend,
+.arr-eyebrow,
+.arr-pal-group,
+.arr-opt-meta,
+.arr-nav-more-h,
+.arr-menu-h,
+arrival-footer .arr-foot .arr-foot-h {
+  text-transform: none;
+  letter-spacing: normal;
+  font-weight: 600;
+}
+
+/* ── no monospace: a web address on the map is set in the facts face, with lining figures ─── */
+.arr-map-url {
+  font: 400 0.8rem/1.3 var(--font-mono);
+  font-variant-numeric: lining-nums tabular-nums;
+}
