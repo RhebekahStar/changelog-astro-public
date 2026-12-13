@@ -151,3 +151,17 @@ arrival-footer .arr-foot .arr-foot-h {
   font: 400 0.8rem/1.3 var(--font-mono);
   font-variant-numeric: lining-nums tabular-nums;
 }
+
+/* Christopher W's tile, wherever the kit draws a person (the People section, the credit under each entry, the guide,
+   the ledger): his own GitHub profile picture, a copy kept with these pages (assets/people/christopher.jpg, 160 px,
+   the same copy his other records keep: fetched once from his GitHub profile on 12 December 2026 and made small).
+   It is here on his own word of 12 December 2026, and it is his own. Nothing is asked of another site. It is round,
+   like every tile here; the fermata the kit would draw for him is hidden under it. */
+arrival-avatar[name="Christopher W"],
+arrival-avatar[name="Christopher W"]:not(:defined) {
+  border-radius: 50%;
+  background: url("../assets/people/christopher.jpg") center / cover no-repeat;
+}
+arrival-avatar[name="Christopher W"] .arr-avatar-img {
+  opacity: 0;
+}
