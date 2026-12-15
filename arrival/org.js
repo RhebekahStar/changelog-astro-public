@@ -1,4 +1,4 @@
-/* The arrival config of Rhebe's AstroLog, read by arrival.js (kit v1.5.2). Served by this AstroLog
+/* The arrival config of Rhebe's AstroLog, read by arrival.js (kit v1.7.1). Served by this AstroLog
    itself (https://rhebekahstar.github.io/changelog-astro-public/arrival/): the site at Rhebe's address
    has no /arrival/ folder to share.
 
@@ -6,11 +6,12 @@
    yet, and Rhebe decides what stays. Every link here is one the home's own public pages already show
    (the organisation's profile, rhebekahstar.github.io), and nothing is said in Rhebe's name. Rhebe by
    name, never a pronoun. New Zealand English.
-   Turned off on purpose: the first-visit welcome screen (nothing here is ready to welcome anyone in
-   Rhebe's name), "what's new" (it would keep the time of each visit in the browser), giving, the
+   Turned off on purpose: "what's new" (it would keep the time of each visit in the browser), giving, the
    pledge and any wallet (no address is ever supplied by a helper), a donate page, a contact window
    (how a guest reaches Rhebe is Rhebe's to decide), Gravatar, any analytics and the pointer trail.
    English only: no language list, so the kit never asks for a language pack.
+   The first-visit welcome is on (Christopher, Dec 14, 2026: every home he keeps gets the welcome on a first
+   visit, no different from anyone else). Its words say only what this record is, and nothing in Rhebe's name.
    Strings shown in the guide and the windows may hold simple HTML. */
 (function () {
   var ROOT = "https://rhebekahstar.github.io";
@@ -66,8 +67,8 @@
     ],
     defaultMode: "night",
 
-    // No first-visit screen: nothing here is ready to welcome anyone in Rhebe's name.
-    splash: false,
+    // The first-visit welcome, "Choose how you arrive" (on since Dec 14, 2026): once for each visitor, once more
+    // after a change to how it is remembered, and again from Welcome at the foot of every page.
 
     // Reading mode: one tap for Daybreak, nothing moving, more contrast and a comfortable line length.
     reading: { light: "daybreak" },
@@ -195,6 +196,8 @@
 
     words: {
       enter: "Come in",
+      intro: "This is the record of what is done to Rhebe's home on GitHub. Pick a scheme, how much movement you'd like, and how much contrast. Change any of it later from the scheme and motion controls in the header, or from Welcome at the foot of every page.",
+      welcomeAgainNote: "The scheme, motion and contrast can be chosen again at any time: Welcome, at the foot of every page and in the cookie's card, opens this choice again.",
       light: "Scheme",
       drawer: "Scheme and motion",
       lightTitle: "Pick a scheme",
